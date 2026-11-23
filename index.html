@@ -1515,6 +1515,14 @@ html.rgc-restore-pending #root { visibility: hidden !important; }
 .rgc-hd-warning{padding:13px 15px;border:1px solid rgba(240,68,97,.3);border-radius:9px;background:rgba(240,68,97,.08);color:#ff9aaa;font-size:12px;line-height:1.7;margin:14px 0}
 .rgc-hd-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;border-radius:8px;border:1px solid #f04461;background:#f04461;color:white;font:inherit;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer}
 .rgc-hd-button:hover{background:#d93451}
+.rgc-hd-button-secondary{background:#172438;border-color:#40516a;color:#dce6f5}
+.rgc-hd-button-secondary:hover{background:#22334b}
+.rgc-hd-mail-fallback{margin-top:14px;padding:14px;border:1px solid #40516a;border-radius:9px;background:#0d1623}
+.rgc-hd-mail-fallback[hidden]{display:none}
+.rgc-hd-mail-fallback strong{color:#eef4ff;font-size:13px}
+.rgc-hd-mail-fallback p{margin:7px 0;color:#aebbd0;font-size:12px;line-height:1.7}
+.rgc-hd-mail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rgc-hd-mail-actions .rgc-hd-button{font-size:11px}
 .rgc-hd-select{background:#0d1623;color:#dce6f5;border:1px solid #2a3a50;border-radius:7px;padding:8px 10px;font:inherit;font-size:12px}
 .rgc-hd-footer{margin-top:24px;padding-top:16px;border-top:1px solid #243247;color:#71849d;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:800px){.rgc-helpdesk-view{padding:18px 14px 30px}.rgc-hd-grid{grid-template-columns:1fr}.rgc-hd-hero{padding:20px}.rgc-hd-card summary{padding:14px}.rgc-hd-status{display:none}}
@@ -1639,7 +1647,7 @@ html.rgc-restore-pending #root { visibility: hidden !important; }
   ar:{intro:"اعثر على حلول للمشكلات الشائعة في RGC Client وWarcraft III.",search:"ابحث في مقالات المساعدة...",privacy:"ستظل جميع المعلومات المقدمة سرية ولن تُنشر للعامة.",warning:"قد تُرفض الطلبات التي تفتقر إلى المعلومات المطلوبة تلقائيًا.",submit:"إرسال طلب استعادة الحساب",note:"سيتم فتح تطبيق البريد برسالة مُعدة مسبقًا. راجعها وأرسلها بنفسك.",fields:["اسم الحساب / اسم المستخدم","البريد المرتبط بالحساب (عميل V1)","متى كان آخر تسجيل دخول؟","ما القناة التي تلعب فيها غالبًا؟","هل لديك رتبة نشطة؟","كلمات المرور المستخدمة مؤخرًا (لا ترسل كلمة مرورك الحالية)","إذا كان رقم هاتف محمول مرتبطًا بالحساب، فأضفه"]}
  };
  const html = `<div class="rgc-hd-wrap">
- <section class="rgc-hd-panel active" data-hd-panel="recovery"><div class="rgc-hd-hero"><span class="rgc-hd-eyebrow">ACCOUNT SUPPORT</span><h1 data-rec-title>Account &amp; Password Recovery</h1><p class="rgc-hd-subtitle">Securely recover your account – you can trust.</p></div><div class="rgc-hd-recovery"><div class="rgc-hd-tools"><select class="rgc-hd-select" id="rgcHdRecoveryLanguage"><option value="en">English</option><option value="es">Español — Spanish</option><option value="th">ไทย — Thai</option><option value="zh-CN">中文 — Chinese</option><option value="ar">العربية — Arabic</option></select></div><p data-rec-desc>If you have forgotten your password &amp; account &amp; Username And you would like to recover it to continue using it.<br>Click the button to submit your request, and include all evidence proving that you are the owner of this account.</p><ol data-rec-fields>${labels.en.fields.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="rgc-hd-privacy" data-rec-privacy>${labels.en.privacy}</div><div class="rgc-hd-warning" data-rec-warning>${labels.en.warning}</div><button type="button" class="rgc-hd-button" data-rec-submit data-mailto="mailto:bikesh@rankedgaming.com">✉ ${labels.en.submit}</button><p data-rec-note>${labels.en.note}</p><p style="font-size:11px;color:#71849d">Never send your current password or 2FA codes.</p></div></section>
+ <section class="rgc-hd-panel active" data-hd-panel="recovery"><div class="rgc-hd-hero"><span class="rgc-hd-eyebrow">ACCOUNT SUPPORT</span><h1 data-rec-title>Account &amp; Password Recovery</h1><p class="rgc-hd-subtitle">Securely recover your account – you can trust.</p></div><div class="rgc-hd-recovery"><div class="rgc-hd-tools"><select class="rgc-hd-select" id="rgcHdRecoveryLanguage"><option value="en">English</option><option value="es">Español — Spanish</option><option value="th">ไทย — Thai</option><option value="zh-CN">中文 — Chinese</option><option value="ar">العربية — Arabic</option></select></div><p data-rec-desc>If you have forgotten your password &amp; account &amp; Username And you would like to recover it to continue using it.<br>Click the button to submit your request, and include all evidence proving that you are the owner of this account.</p><ol data-rec-fields>${labels.en.fields.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="rgc-hd-privacy" data-rec-privacy>${labels.en.privacy}</div><div class="rgc-hd-warning" data-rec-warning>${labels.en.warning}</div><button type="button" class="rgc-hd-button" data-rec-submit data-mailto="mailto:bikesh@rankedgaming.com">✉ ${labels.en.submit}</button><p style="margin:10px 0 0;text-align:left"><button type="button" class="rgc-hd-button rgc-hd-button-secondary" data-rec-show-fallback style="font-size:12px;padding:7px 12px">If nothing happens, show other options</button></p><div class="rgc-hd-mail-fallback" data-rec-fallback hidden aria-live="polite"><strong data-rec-fallback-title>Email app did not open?</strong><p data-rec-fallback-text>You can still send your request using one of these options:</p><div class="rgc-hd-mail-actions"><a class="rgc-hd-button" data-rec-gmail href="#" target="_blank" rel="noopener noreferrer">Open Gmail</a><button type="button" class="rgc-hd-button rgc-hd-button-secondary" data-rec-copy>Copy email text</button></div><p data-rec-copy-status role="status"></p></div><p data-rec-note>${labels.en.note}</p><p style="font-size:11px;color:#71849d">Never send your current password or 2FA codes.</p></div></section>
  <div class="rgc-hd-footer"><span>RankedGaming · Account &amp; Password Recovery</span><span>Account recovery support</span></div></div>`;
  window.RGC_HELPDESK_HTML = html;
  let activeCategory='all';
@@ -1658,10 +1666,46 @@ html.rgc-restore-pending #root { visibility: hidden !important; }
    fields.innerHTML=t.fields.map(x=>'<li>'+esc(x)+'</li>').join('');
    document.documentElement.dir=lang==='ar'?'rtl':'ltr';
    const emailBody=lang==='en' ? 'Account & Password Recovery RGC\n\n\nHello, I hope to receive your support and help.\n\n\nRequest Reason :\n\n\nEvidence below :\n\n1. Account name / username:\n2. Email linked to the account (V1 client):\n3. When did you last log in?\n4. Which channel do you play on most?\n5. Do you have an active rank?\n6. Recently used passwords (do not send your current password):\n7. If a mobile number is linked, provide that mobile number.\n\n\nEvidence proving account ownership:\n\n\nthanks for your support in advance.' : t.fields.map((x,i)=>(i+1)+'. '+x+': ').join('\n')+'\n\nEvidence proving account ownership:\n';
-   root.querySelector('[data-rec-submit]').dataset.mailto='mailto:bikesh@rankedgaming.com?subject='+encodeURIComponent(lang==='en'?'Account & Password Recovery RGC':t.submit)+'&body='+encodeURIComponent(emailBody);
+   const subject=lang==='en'?'Account & Password Recovery RGC':t.submit;
+   const mailto='mailto:bikesh@rankedgaming.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(emailBody);
+   const gmail='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent('bikesh@rankedgaming.com')+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(emailBody);
+   const submit=root.querySelector('[data-rec-submit]');
+   submit.dataset.mailto=mailto;
+   root.querySelector('[data-rec-gmail]').href=gmail;
+   root._recoveryEmailText='To: bikesh@rankedgaming.com\\nSubject: '+subject+'\\n\\n'+emailBody;
   }
   langSel.addEventListener('change',()=>applyRecoveryLang(langSel.value));
-  root.querySelector('[data-rec-submit]').addEventListener('click',()=>{window.location.href=root.querySelector('[data-rec-submit]').dataset.mailto;});
+  const submit=root.querySelector('[data-rec-submit]');
+  const fallback=root.querySelector('[data-rec-fallback]');
+  submit.addEventListener('click',()=>{
+   const mailto=submit.dataset.mailto;
+   root.querySelector('[data-rec-copy-status]').textContent='';
+   // Open the computer's default email application directly from the Submit click.
+   window.location.href=mailto;
+  });
+  root.querySelector('[data-rec-show-fallback]').addEventListener('click',()=>{
+   fallback.hidden=false;
+   root.querySelector('[data-rec-copy-status]').textContent='';
+  });
+  root.querySelector('[data-rec-copy]').addEventListener('click',async()=>{
+   const status=root.querySelector('[data-rec-copy-status]');
+   const value=root._recoveryEmailText||'To: bikesh@rankedgaming.com';
+   try{
+    if(navigator.clipboard && window.isSecureContext){
+     await navigator.clipboard.writeText(value);
+     status.textContent='Email text copied. Paste it into your email app and send it to bikesh@rankedgaming.com.';
+    }else{
+     const area=document.createElement('textarea');
+     area.value=value;area.setAttribute('readonly','');
+     area.style.position='fixed';area.style.opacity='0';
+     document.body.appendChild(area);area.select();
+     const copied=document.execCommand('copy');area.remove();
+     status.textContent=copied?'Email text copied. Paste it into your email app and send it to bikesh@rankedgaming.com.':'Copy was blocked by your browser. Please use Open Gmail or Open email app.';
+    }
+   }catch(err){
+    status.textContent='Copy was blocked by your browser. Please use Open Gmail or Open email app.';
+   }
+  });
   applyRecoveryLang('en');
  }
  document.addEventListener('click',e=>{const nav=e.target.closest('.nav-item');if(nav && nav.textContent.includes('Account & Password Recovery')) setTimeout(initHelpdesk,0);});
